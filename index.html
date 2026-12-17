@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a0c">
+  <meta name="description" content="B. Venkata Sai Sandeep — Computer Science and Business Systems student and developer.">
+  <title>B. Venkata Sai Sandeep | Midnight Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="live-bg" class="live-bg" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="ambient ambient-three" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Home"><span class="brand-mark">✳</span><span>THE MIDNIGHT ARCHIVE</span></a>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="#about">The Subject</a><a href="#education">Records</a><a href="#skills">Abilities</a><a href="#projects">Evidence</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle interactive" id="theme-toggle" type="button" aria-label="Switch to light theme"><span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">LIGHT</span></button>
+      <button class="menu-toggle interactive" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="status-dot"></span> ARCHIVE ENTRY 001 <span class="eyebrow-line"></span> DEVELOPER PROFILE</p>
+        <h1>B. Venkata Sai<br><em>Sandeep.</em></h1>
+        <p class="hero-intro">A second-year Computer Science and Business Systems student exploring the space between thoughtful code and useful digital experiences.</p>
+        <div class="hero-actions"><a class="button button-primary interactive" href="#projects">Explore my work <span>↘</span></a><a class="text-link interactive" href="#contact">Contact me <span>↗</span></a></div>
+        <div class="hero-meta"><span>R.V.R. & J.C. COLLEGE OF ENGINEERING</span><span class="meta-divider"></span><span>CGPA 9.25 / 10</span></div>
+      </div>
+      <div class="hero-art reveal" aria-label="Illustration of a mysterious doorway in a foggy corridor">
+        <div class="art-coordinate">GUNTUR, ANDHRA PRADESH&nbsp; / &nbsp;INDIA</div>
+        <div class="corridor"><div class="wall-left"></div><div class="wall-right"></div><div class="door-frame"><div class="door"><span class="door-number">09.25</span><i></i></div></div><div class="floor"></div><div class="fog fog-a"></div><div class="fog fog-b"></div><div class="light-beam"></div></div>
+        <div class="art-caption"><span>FIG. 01</span><span>THE WAY IN IS NEVER THE WAY OUT.</span></div><div class="art-stamp">OPEN<br>THE<br>FILE</div>
+      </div>
+      <div class="vertical-note">A PORTFOLIO IN SIX CHAPTERS <span>—</span></div>
+    </section>
+
+    <section class="section-shell about-section" id="about">
+      <div class="section-heading reveal"><p class="eyebrow">01 / THE SUBJECT</p><h2>A mind built<br><em>to keep exploring.</em></h2></div>
+      <div class="about-grid">
+        <button class="portrait-card flip-card reveal" id="portrait-flip" type="button" aria-label="Flip portrait card" aria-pressed="false">
+          <span class="flip-card-inner">
+            <span class="flip-face flip-front">
+              <img src="sandeep-profile.webp" alt="Portrait of B. Venkata Sai Sandeep" class="profile-photo">
+              <span class="photo-shade"></span>
+              <span class="photo-label"><span>SUBJECT IDENTIFIED</span><strong>B. VENKATA SAI SANDEEP</strong></span>
+              <span class="portrait-footer"><span>SUBJECT: SANDEEP</span><span>HOVER / TAP TO FLIP ↻</span></span>
+            </span>
+            <span class="flip-face flip-back">
+              <span class="back-symbol">✳</span>
+              <span class="back-kicker">ARCHIVE PROFILE / 001</span>
+              <strong>B. Venkata Sai Sandeep</strong>
+              <span class="back-description">Computer Science and Business Systems student, curious about programming and building useful digital experiences.</span>
+              <span class="back-detail">CGPA <b>9.25 / 10</b></span>
+              <span class="back-detail">LOCATION <b>Guntur, India</b></span>
+              <span class="back-hint">TAP OR HOVER TO RETURN ↻</span>
+            </span>
+          </span>
+          <span class="corner-mark top-left">+</span><span class="corner-mark bottom-right">+</span>
+        </button>
+        <div class="about-copy reveal">
+          <p class="lead">Curiosity is the starting point. Building something useful is the objective.</p>
+          <p>I'm a second-year Computer Science and Business Systems student at R.V.R. & J.C. College of Engineering, with a 9.25 CGPA. I'm interested in programming, web development, and building practical projects.</p>
+          <p>I'm eager to learn new technologies, strengthen my problem-solving skills, and contribute to meaningful software projects. I value consistency, adaptability, teamwork, and a willingness to keep learning.</p>
+          <div class="about-facts"><div><span class="fact-label">CURRENT FOCUS</span><strong>Programming & Web Development</strong></div><div><span class="fact-label">LOCATION</span><strong>Guntur, Andhra Pradesh</strong></div><div><span class="fact-label">ACADEMIC SCORE</span><strong>9.25 / 10 CGPA</strong></div><div><span class="fact-label">INTERESTS</span><strong>Vibe coding · Exploring technology</strong></div></div>
+          <a class="text-link interactive" href="#contact">Start a conversation <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell records-section" id="education">
+      <div class="section-heading reveal"><p class="eyebrow">02 / RECORDS RECOVERED</p><h2>The academic<br><em>trail.</em></h2></div>
+      <div class="timeline">
+        <article class="record tilt-card reveal interactive-card"><div class="record-index">FILE 001 <span>●</span></div><div class="record-content"><p class="record-date">CURRENT — PURSUING</p><h3>B.Tech — Computer Science and Business Systems</h3><p class="record-place">R.V.R. & J.C. College of Engineering</p><p class="record-desc">Second year · CGPA: 9.25 / 10</p></div><div class="record-tag">B.TECH</div></article>
+        <article class="record tilt-card reveal interactive-card"><div class="record-index">FILE 002 <span>●</span></div><div class="record-content"><p class="record-date">COMPLETED</p><h3>Intermediate</h3><p class="record-place">Narayana Junior College</p><p class="record-desc">Percentage: 90.1%</p></div><div class="record-tag">10+2</div></article>
+        <article class="record tilt-card reveal interactive-card"><div class="record-index">FILE 003 <span>●</span></div><div class="record-content"><p class="record-date">COMPLETED</p><h3>Secondary School Certificate</h3><p class="record-place">Sri Satya Sai Vidya Niketan</p><p class="record-desc">Percentage: 92.8%</p></div><div class="record-tag">SSC</div></article>
+      </div>
+    </section>
+
+    <section class="section-shell skills-section" id="skills">
+      <div class="section-heading reveal"><p class="eyebrow">03 / KNOWN ABILITIES</p><h2>Tools for the<br><em>unknown.</em></h2></div>
+      <p class="section-intro reveal">A current inventory of technologies, core subjects, and strengths.</p>
+      <div class="skills-grid">
+        <article class="skill-card tilt-card reveal interactive-card"><span class="skill-number">A / 01</span><h3>Programming</h3><ul><li>C</li><li>C++</li><li>Python</li><li>Java</li></ul><span class="skill-foot">THE RAW MATERIAL</span></article>
+        <article class="skill-card tilt-card reveal interactive-card"><span class="skill-number">B / 02</span><h3>Web development</h3><ul><li>HTML</li><li>CSS</li><li>React.js</li></ul><span class="skill-foot">WHAT THE WORLD SEES</span></article>
+        <article class="skill-card tilt-card reveal interactive-card"><span class="skill-number">C / 03</span><h3>Environment</h3><ul><li>Windows</li></ul><span class="skill-foot">THE WORKSPACE</span></article>
+        <article class="skill-card tilt-card reveal interactive-card"><span class="skill-number">D / 04</span><h3>Core subjects</h3><ul><li>Data Structures and Algorithms</li><li>Software Engineering</li></ul><span class="skill-foot">THE THINKING FRAMEWORK</span></article>
+      </div>
+      <div class="strengths-row reveal"><span class="fact-label">CORE STRENGTHS</span><div class="chip-list"><span>Self-control</span><span>Willingness to learn</span><span>Consistency</span><span>Teamwork</span><span>Adaptability</span></div></div>
+      <div class="profiles-row reveal">
+        <span class="fact-label">CODING PROFILES</span>
+        <div class="profile-links-grid">
+          <a class="profile-link-card interactive" data-platform="codechef" href="https://www.codechef.com/" target="_blank" rel="noopener noreferrer" aria-label="CodeChef profile">
+            <span class="profile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10a4 4 0 0 1 2.2-3.6A3.5 3.5 0 0 1 12 4a3.5 3.5 0 0 1 2.8 2.4A4 4 0 0 1 17 10v3H7v-3Z"/><path d="M6 16h12"/><path d="M8 19h8"/></svg>
+            </span>
+            <span class="profile-text"><span class="profile-kicker">CP PROFILE</span><strong>CodeChef</strong></span>
+            <span class="profile-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="profile-link-card interactive" data-platform="leetcode" href="https://leetcode.com/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode profile">
+            <span class="profile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5.5 7 12l6.5 6.5"/><path d="m15.5 8.5 3.5 3.5-3.5 3.5"/><path d="M11 12h7"/></svg>
+            </span>
+            <span class="profile-text"><span class="profile-kicker">DSA PRACTICE</span><strong>LeetCode</strong></span>
+            <span class="profile-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="profile-link-card interactive" data-platform="codeforces" href="https://codeforces.com/" target="_blank" rel="noopener noreferrer" aria-label="Codeforces profile">
+            <span class="profile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="3.5" height="9" rx="1"/><rect x="10.25" y="5" width="3.5" height="14" rx="1"/><rect x="16.5" y="12" width="3.5" height="7" rx="1"/></svg>
+            </span>
+            <span class="profile-text"><span class="profile-kicker">CONTESTS</span><strong>Codeforces</strong></span>
+            <span class="profile-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell projects-section" id="projects">
+      <div class="section-heading reveal"><p class="eyebrow">04 / EVIDENCE ROOM</p><h2>One project.<br><em>A first trace.</em></h2></div>
+      <div class="projects-topline reveal"><p>A practical step in presenting skills and learning through building.</p><span>1 FILE FOUND</span></div>
+      <div class="project-grid single-project">
+        <article class="project-card tilt-card reveal interactive-card"><div class="project-visual visual-one"><span class="visual-cross">✳</span><span class="visual-word">PORT<br>FOLIO</span><div class="visual-lines"></div><span class="visual-caption">PERSONAL WEB PROJECT / 001</span></div><div class="project-info"><div class="project-meta"><span>CASE 001</span><span>PERSONAL PROJECT</span></div><h3>Personal Portfolio Website</h3><p>Created a small personal portfolio project to present personal details and showcase skills using web development technologies.</p><div class="tech-list"><span>WEB DEVELOPMENT</span><span>HTML</span><span>CSS</span><span>JAVASCRIPT</span></div><div class="project-links"><a href="#contact">ASK ME ABOUT THIS PROJECT ↗</a></div></div></article>
+      </div>
+      <p class="placeholder-note">PROJECT DETAILS SHOWN AS DESCRIBED IN THE RESUME.</p>
+    </section>
+
+    <section class="section-shell additional-section" id="more">
+      <div class="section-heading reveal"><p class="eyebrow">05 / PERSONAL NOTES</p><h2>Beyond the<br><em>known files.</em></h2></div>
+      <div class="additional-grid">
+        <article class="additional-card tilt-card reveal interactive-card"><span class="fact-label">INTERESTS</span><h3>What keeps me curious</h3><p>Vibe coding, exploring technology, and building small projects.</p></article>
+        <article class="additional-card tilt-card reveal interactive-card"><span class="fact-label">LANGUAGES</span><h3>Communication</h3><div class="chip-list"><span>Telugu</span><span>Hindi</span><span>English</span></div></article>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact"><div class="contact-inner section-shell">
+      <div class="section-heading reveal"><p class="eyebrow">06 / LAST KNOWN LOCATION</p><h2>Every mystery<br>leaves a <em>message.</em></h2></div>
+      <div class="contact-grid reveal"><div><p class="contact-lead">Have an opportunity, a project, or an interesting problem? I'd be glad to connect.</p><a class="button button-primary interactive" href="mailto:poolraider001@gmail.com">Send a transmission <span>↗</span></a></div><div class="contact-details"><div><span class="fact-label">EMAIL</span><a href="mailto:poolraider001@gmail.com">poolraider001@gmail.com ↗</a></div><div><span class="fact-label">LOCATION</span><span>Guntur, Andhra Pradesh, India</span></div><div><span class="fact-label">PHONE</span><span>83095*****</span></div><div><span class="fact-label">CODING PROFILES</span><div class="inline-profile-links"><a class="inline-profile-link" href="https://www.codechef.com/" target="_blank" rel="noopener noreferrer">CodeChef <span>↗</span></a><a class="inline-profile-link" href="https://leetcode.com/" target="_blank" rel="noopener noreferrer">LeetCode <span>↗</span></a><a class="inline-profile-link" href="https://codeforces.com/" target="_blank" rel="noopener noreferrer">Codeforces <span>↗</span></a></div></div></div></div>
+      <div class="contact-bottom"><span>IF YOU FOUND THIS, YOU WERE MEANT TO.</span><span>END OF AVAILABLE RECORDS // 2026</span></div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">✳</span> THE MIDNIGHT ARCHIVE</a><span>DESIGNED & BUILT WITH INTENTION.</span><a href="#home">BACK TO THE SURFACE ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
