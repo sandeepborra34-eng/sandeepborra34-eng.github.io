@@ -87,35 +87,35 @@ const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)')
 const reduceMotion = reduceMotionQuery.matches;
 const finePointer = finePointerQuery.matches;
 
-if (!reduceMotion && finePointer) {
-  function attachRafPointer(el, onUpdate, onReset) {
-    let raf = 0;
-    let lastEvent = null;
-    el.addEventListener('pointermove', event => {
-      lastEvent = event;
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
+const attachRafPointer = (el, onUpdate, onReset) => {
+  let raf = 0;
+  let lastEvent = null;
+  el.addEventListener('pointermove', event => {
+    lastEvent = event;
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      if (!lastEvent) return;
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = (lastEvent.clientX - rect.left) / rect.width;
+      const y = (lastEvent.clientY - rect.top) / rect.height;
+      onUpdate(x, y);
+    });
+  }, { passive: true });
+  if (onReset) {
+    el.addEventListener('pointerleave', () => {
+      lastEvent = null;
+      if (raf) {
+        cancelAnimationFrame(raf);
         raf = 0;
-        if (!lastEvent) return;
-        const rect = el.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const x = (lastEvent.clientX - rect.left) / rect.width;
-        const y = (lastEvent.clientY - rect.top) / rect.height;
-        onUpdate(x, y);
-      });
-    }, { passive: true });
-    if (onReset) {
-      el.addEventListener('pointerleave', () => {
-        lastEvent = null;
-        if (raf) {
-          cancelAnimationFrame(raf);
-          raf = 0;
-        }
-        onReset();
-      });
-    }
+      }
+      onReset();
+    });
   }
+};
 
+if (!reduceMotion && finePointer) {
   document.querySelectorAll('.tilt-card').forEach(card => {
     attachRafPointer(
       card,
@@ -189,7 +189,9 @@ if (portraitFlip) {
     if (typeof window.__setLiveBgPaused === 'function') window.__setLiveBgPaused(true);
     requestAnimationFrame(() => {
       modal.classList.add('is-open');
-      if (closeBtn) closeBtn.focus();
+      if (closeBtn) {
+        try { closeBtn.focus({ preventScroll: true }); } catch (_) { closeBtn.focus(); }
+      }
     });
   }
 
@@ -228,8 +230,21 @@ if (portraitFlip) {
   }
 
   triggers.forEach(trigger => {
-    trigger.addEventListener('click', () => openResume(trigger));
+    trigger.addEventListener('click', event => {
+      event.preventDefault();
+      openResume(trigger);
+    });
   });
+
+  // Also allow tapping anywhere inside the corridor on small/touch screens.
+  const corridor = doorway ? doorway.querySelector('.corridor') : null;
+  if (corridor) {
+    corridor.style.cursor = 'pointer';
+    corridor.addEventListener('click', event => {
+      if (event.target.closest('#door-resume-trigger')) return;
+      openResume(triggers[0]);
+    });
+  }
 
   if (closeBtn) closeBtn.addEventListener('click', closeResume);
 
