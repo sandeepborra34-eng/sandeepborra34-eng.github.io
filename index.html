@@ -39,10 +39,10 @@
         <div class="hero-actions"><a class="button button-primary interactive" href="#projects">Explore my work <span>↘</span></a><a class="text-link interactive" href="#contact">Contact me <span>↗</span></a></div>
         <div class="hero-meta"><span>R.V.R. & J.C. COLLEGE OF ENGINEERING</span><span class="meta-divider"></span><span>CGPA 9.25 / 10</span></div>
       </div>
-      <div class="hero-art reveal" aria-label="Illustration of a mysterious doorway in a foggy corridor">
+      <div class="hero-art reveal" id="hero-doorway" aria-label="Interactive doorway illustration that opens the resume">
         <div class="art-coordinate">GUNTUR, ANDHRA PRADESH&nbsp; / &nbsp;INDIA</div>
-        <div class="corridor"><div class="wall-left"></div><div class="wall-right"></div><div class="door-frame"><div class="door"><span class="door-number">09.25</span><i></i></div></div><div class="floor"></div><div class="fog fog-a"></div><div class="fog fog-b"></div><div class="light-beam"></div></div>
-        <div class="art-caption"><span>FIG. 01</span><span>THE WAY IN IS NEVER THE WAY OUT.</span></div><div class="art-stamp">OPEN<br>THE<br>FILE</div>
+        <div class="corridor"><div class="wall-left"></div><div class="wall-right"></div><button class="door-frame door-trigger" id="door-resume-trigger" type="button" aria-label="Click the door to open my resume" aria-haspopup="dialog" aria-controls="resume-modal"><span class="door-void" aria-hidden="true"></span><span class="door"><span class="door-number">09.25</span><i></i></span></button><div class="floor"></div><div class="fog fog-a"></div><div class="fog fog-b"></div><div class="light-beam"></div><span class="door-hint" aria-hidden="true">CLICK DOOR FOR RESUME ↗</span></div>
+        <div class="art-caption"><span>FIG. 01</span><span>THE WAY IN IS NEVER THE WAY OUT.</span></div><button class="art-stamp door-stamp-trigger" id="stamp-resume-trigger" type="button" aria-label="Open resume file" aria-haspopup="dialog" aria-controls="resume-modal">OPEN<br>THE<br>FILE</button>
       </div>
       <div class="vertical-note">A PORTFOLIO IN SIX CHAPTERS <span>—</span></div>
     </section>
@@ -146,12 +146,98 @@
 
     <section class="contact-section" id="contact"><div class="contact-inner section-shell">
       <div class="section-heading reveal"><p class="eyebrow">06 / LAST KNOWN LOCATION</p><h2>Every mystery<br>leaves a <em>message.</em></h2></div>
-      <div class="contact-grid reveal"><div><p class="contact-lead">Have an opportunity, a project, or an interesting problem? I'd be glad to connect.</p><a class="button button-primary interactive" href="mailto:poolraider001@gmail.com">Send a transmission <span>↗</span></a></div><div class="contact-details"><div><span class="fact-label">EMAIL</span><a href="mailto:poolraider001@gmail.com">poolraider001@gmail.com ↗</a></div><div><span class="fact-label">LOCATION</span><span>Guntur, Andhra Pradesh, India</span></div><div><span class="fact-label">PHONE</span><span>8309521444
-      </span></div><div><span class="fact-label">CODING PROFILES</span><div class="inline-profile-links"><a class="inline-profile-link" href="https://www.codechef.com/" target="_blank" rel="noopener noreferrer">CodeChef <span>↗</span></a><a class="inline-profile-link" href="https://leetcode.com/" target="_blank" rel="noopener noreferrer">LeetCode <span>↗</span></a><a class="inline-profile-link" href="https://codeforces.com/" target="_blank" rel="noopener noreferrer">Codeforces <span>↗</span></a></div></div></div></div>
+      <div class="contact-grid reveal"><div><p class="contact-lead">Have an opportunity, a project, or an interesting problem? I'd be glad to connect.</p><a class="button button-primary interactive" href="mailto:poolraider001@gmail.com">Send a transmission <span>↗</span></a></div><div class="contact-details"><div><span class="fact-label">EMAIL</span><a href="mailto:poolraider001@gmail.com">poolraider001@gmail.com ↗</a></div><div><span class="fact-label">LOCATION</span><span>Guntur, Andhra Pradesh, India</span></div><div><span class="fact-label">PHONE</span><span>83095*****</span></div><div><span class="fact-label">CODING PROFILES</span><div class="inline-profile-links"><a class="inline-profile-link" href="https://www.codechef.com/" target="_blank" rel="noopener noreferrer">CodeChef <span>↗</span></a><a class="inline-profile-link" href="https://leetcode.com/" target="_blank" rel="noopener noreferrer">LeetCode <span>↗</span></a><a class="inline-profile-link" href="https://codeforces.com/" target="_blank" rel="noopener noreferrer">Codeforces <span>↗</span></a></div></div></div></div>
       <div class="contact-bottom"><span>IF YOU FOUND THIS, YOU WERE MEANT TO.</span><span>END OF AVAILABLE RECORDS // 2026</span></div>
     </div></section>
   </main>
   <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">✳</span> THE MIDNIGHT ARCHIVE</a><span>DESIGNED & BUILT WITH INTENTION.</span><a href="#home">BACK TO THE SURFACE ↑</a></footer>
+
+  <div class="resume-modal" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
+    <div class="resume-backdrop" data-close-resume="true"></div>
+    <div class="resume-dialog">
+      <div class="resume-toolbar">
+        <span class="resume-toolbar-title" id="resume-modal-title"><span class="status-dot" aria-hidden="true"></span> ARCHIVE FILE // RESUME</span>
+        <div class="resume-toolbar-actions">
+          <button class="resume-close-btn" id="resume-close-btn" type="button" aria-label="Close resume">×</button>
+        </div>
+      </div>
+      <div class="resume-scroll">
+        <article class="resume-paper" aria-label="Resume of B. Venkata Sai Sandeep">
+          <header class="resume-header">
+            <div>
+              <p class="resume-kicker">CURRICULUM VITAE — FILE 001</p>
+              <h2>B. Venkata Sai Sandeep</h2>
+              <p class="resume-role">Computer Science &amp; Business Systems Student · Developer</p>
+            </div>
+            <div class="resume-contact-list">
+              <span>Guntur, Andhra Pradesh, India</span>
+              <a href="mailto:poolraider001@gmail.com">poolraider001@gmail.com</a>
+              <span>Phone: 83095*****</span>
+            </div>
+          </header>
+
+          <section class="resume-block">
+            <h3>Profile</h3>
+            <p>A second-year Computer Science and Business Systems student at R.V.R. &amp; J.C. College of Engineering (CGPA 9.25 / 10), interested in programming, web development, and building practical projects. Eager to learn new technologies, strengthen problem-solving skills, and contribute to meaningful software projects.</p>
+          </section>
+
+          <section class="resume-block">
+            <h3>Education</h3>
+            <div class="resume-item">
+              <div class="resume-item-head"><strong>B.Tech — Computer Science and Business Systems</strong><span>Current — Pursuing</span></div>
+              <p class="resume-item-sub">R.V.R. &amp; J.C. College of Engineering · Second year · CGPA: 9.25 / 10</p>
+            </div>
+            <div class="resume-item">
+              <div class="resume-item-head"><strong>Intermediate (10+2)</strong><span>Completed</span></div>
+              <p class="resume-item-sub">Narayana Junior College · Percentage: 90.1%</p>
+            </div>
+            <div class="resume-item">
+              <div class="resume-item-head"><strong>Secondary School Certificate (SSC)</strong><span>Completed</span></div>
+              <p class="resume-item-sub">Sri Satya Sai Vidya Niketan · Percentage: 92.8%</p>
+            </div>
+          </section>
+
+          <section class="resume-block">
+            <h3>Technical Skills</h3>
+            <div class="resume-skills-grid">
+              <div><span class="resume-label">Programming</span><p>C, C++, Python, Java</p></div>
+              <div><span class="resume-label">Web Development</span><p>HTML, CSS, React.js</p></div>
+              <div><span class="resume-label">Environment</span><p>Windows</p></div>
+              <div><span class="resume-label">Core Subjects</span><p>Data Structures &amp; Algorithms, Software Engineering</p></div>
+            </div>
+          </section>
+
+          <section class="resume-block">
+            <h3>Projects</h3>
+            <div class="resume-item">
+              <div class="resume-item-head"><strong>Personal Portfolio Website</strong><span>Personal Project</span></div>
+              <p class="resume-item-sub">HTML · CSS · JavaScript</p>
+              <p>Created a personal portfolio website to present personal details and showcase skills using web development technologies.</p>
+            </div>
+          </section>
+
+          <section class="resume-block resume-two-col">
+            <div>
+              <h3>Core Strengths</h3>
+              <ul class="resume-tags">
+                <li>Self-control</li>
+                <li>Willingness to learn</li>
+                <li>Consistency</li>
+                <li>Teamwork</li>
+                <li>Adaptability</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Languages &amp; Interests</h3>
+              <p><span class="resume-label">Languages:</span> Telugu, Hindi, English</p>
+              <p><span class="resume-label">Interests:</span> Vibe coding, exploring technology, and building small projects.</p>
+            </div>
+          </section>
+        </article>
+      </div>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
