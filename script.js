@@ -10,18 +10,20 @@ function applyTheme(theme) {
   themeIcon.textContent = dark ? '☼' : '☾';
   themeLabel.textContent = dark ? 'LIGHT' : 'DARK';
   themeButton.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#090a0c' : '#e8e5dc';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#060911' : '#eef2f6';
   if (typeof window.__refreshLiveBgTheme === 'function') {
     window.__refreshLiveBgTheme();
   }
 }
+
 let savedTheme = null;
-try { savedTheme = localStorage.getItem('midnight-archive-theme'); } catch (_) {}
+try { savedTheme = localStorage.getItem('midnight-archive-astral-theme'); } catch (_) {}
 applyTheme(savedTheme || 'dark');
+
 themeButton.addEventListener('click', () => {
   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
   applyTheme(next);
-  try { localStorage.setItem('midnight-archive-theme', next); } catch (_) {}
+  try { localStorage.setItem('midnight-archive-astral-theme', next); } catch (_) {}
 });
 
 const menuButton = document.getElementById('menu-toggle');
@@ -40,6 +42,8 @@ nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
 const progress = document.getElementById('scroll-progress-bar');
 let maxScroll = 0;
 let cachedScrollY = window.scrollY || 0;
+let scrollVelocity = 0;
+let prevScrollY = cachedScrollY;
 let scrollTicking = false;
 
 function recalcMaxScroll() {
@@ -52,7 +56,10 @@ function updateScrollProgress() {
   progress.style.transform = `scaleX(${ratio.toFixed(4)})`;
 }
 function onScroll() {
-  cachedScrollY = window.scrollY || 0;
+  const nextY = window.scrollY || 0;
+  scrollVelocity = Math.max(-45, Math.min(45, nextY - prevScrollY));
+  prevScrollY = nextY;
+  cachedScrollY = nextY;
   if (scrollTicking) return;
   scrollTicking = true;
   requestAnimationFrame(() => {
@@ -79,7 +86,6 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 } else {
   revealItems.forEach(item => item.classList.add('visible'));
 }
-
 
 // Pointer-driven 3D card tilt, spotlight glow, and hero corridor parallax.
 const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -236,7 +242,6 @@ if (portraitFlip) {
     });
   });
 
-  // Also allow tapping anywhere inside the corridor on small/touch screens.
   const corridor = doorway ? doorway.querySelector('.corridor') : null;
   if (corridor) {
     corridor.style.cursor = 'pointer';
@@ -279,7 +284,11 @@ if (portraitFlip) {
   });
 })();
 
-// Lightweight, flicker-free glowing atmospheric background (offscreen-cached sprites).
+// New atmospheric motion engine:
+// 1. Flowing harmonic silk wave ribbons responding to scroll & cursor
+// 2. Rotating concentric orbital compass arcs with depth parallax
+// 3. Multi-plane rising ember/cyan bokeh sparks curving on sine currents (with motion trails)
+// 4. Interactive expanding sonar ripple rings on cursor movement & clicks
 (function initLiveBackground() {
   const canvas = document.getElementById('live-bg');
   if (!canvas) return;
@@ -288,30 +297,42 @@ if (portraitFlip) {
 
   const palettes = {
     dark: {
-      auroras: [
-        { rgb: '154, 184, 156', alpha: 0.14, radius: 0.42 },
-        { rgb: '182, 155, 120', alpha: 0.12, radius: 0.38 },
-        { rgb: '212, 224, 214', alpha: 0.07, radius: 0.32 }
+      waves: [
+        { rgb: '114, 224, 218', alpha: 0.22 },
+        { rgb: '141, 127, 240', alpha: 0.19 },
+        { rgb: '75, 135, 166', alpha: 0.17 },
+        { rgb: '240, 164, 110', alpha: 0.15 },
+        { rgb: '114, 224, 218', alpha: 0.13 },
+        { rgb: '141, 127, 240', alpha: 0.11 }
       ],
-      motes: ['182, 196, 178', '182, 155, 120', '224, 232, 223'],
-      lineRgb: '182, 196, 178',
-      lineAlpha: 0.12,
-      cursorPrimary: '182, 196, 178',
-      cursorSecondary: '182, 155, 120',
-      cursorAlpha: 0.14
+      sparks: ['114, 224, 218', '141, 127, 240', '240, 164, 110'],
+      ringRgb: '114, 224, 218',
+      ringAltRgb: '141, 127, 240',
+      ringAlpha: 0.11,
+      rippleRgb: '114, 224, 218',
+      rippleWarmRgb: '240, 164, 110',
+      rippleAlpha: 0.28,
+      cursorRgb: '114, 224, 218',
+      cursorAlpha: 0.13
     },
     light: {
-      auroras: [
-        { rgb: '54, 96, 68', alpha: 0.14, radius: 0.44 },
-        { rgb: '148, 108, 64', alpha: 0.13, radius: 0.40 },
-        { rgb: '255, 251, 238', alpha: 0.40, radius: 0.36 }
+      waves: [
+        { rgb: '20, 91, 110', alpha: 0.16 },
+        { rgb: '75, 79, 168', alpha: 0.14 },
+        { rgb: '53, 109, 140', alpha: 0.12 },
+        { rgb: '184, 94, 50', alpha: 0.12 },
+        { rgb: '20, 91, 110', alpha: 0.09 },
+        { rgb: '75, 79, 168', alpha: 0.08 }
       ],
-      motes: ['39, 68, 50', '117, 83, 47', '70, 97, 78'],
-      lineRgb: '39, 68, 50',
-      lineAlpha: 0.11,
-      cursorPrimary: '39, 68, 50',
-      cursorSecondary: '117, 83, 47',
-      cursorAlpha: 0.10
+      sparks: ['20, 91, 110', '75, 79, 168', '184, 94, 50'],
+      ringRgb: '20, 91, 110',
+      ringAltRgb: '75, 79, 168',
+      ringAlpha: 0.10,
+      rippleRgb: '20, 91, 110',
+      rippleWarmRgb: '184, 94, 50',
+      rippleAlpha: 0.20,
+      cursorRgb: '20, 91, 110',
+      cursorAlpha: 0.09
     }
   };
 
@@ -321,16 +342,18 @@ if (portraitFlip) {
   let lastHeight = 0;
   let dpr = 1;
   let isMobile = false;
-  let motes = [];
+  let sparks = [];
+  let ripples = [];
   let rafId = null;
   let paused = false;
   let resizeTimer = null;
   let time = 0;
   let lastFrameTime = 0;
+  let lastRippleTime = 0;
+  let smoothedScrollVel = 0;
 
   let cachedTheme = null;
-  let auroraSprites = [];
-  let moteSprites = [];
+  let sparkSprites = [];
   let pointerSprite = null;
 
   const pointer = {
@@ -338,6 +361,8 @@ if (portraitFlip) {
     y: -9999,
     targetX: -9999,
     targetY: -9999,
+    nx: 0,
+    ny: 0,
     active: false
   };
 
@@ -360,64 +385,68 @@ if (portraitFlip) {
 
   function buildSprites() {
     const theme = root.dataset.theme === 'light' ? 'light' : 'dark';
-    if (cachedTheme === theme && auroraSprites.length) return;
+    if (cachedTheme === theme && sparkSprites.length) return;
     cachedTheme = theme;
     const palette = getPalette();
 
-    auroraSprites = palette.auroras.map(orb =>
-      makeRadialSprite(192, [
-        [0, `rgba(${orb.rgb}, ${orb.alpha})`],
-        [0.48, `rgba(${orb.rgb}, ${(orb.alpha * 0.36).toFixed(3)})`],
-        [1, `rgba(${orb.rgb}, 0)`]
-      ])
-    );
-
-    moteSprites = palette.motes.map(rgb =>
+    sparkSprites = palette.sparks.map(rgb =>
       makeRadialSprite(64, [
-        [0, `rgba(${rgb}, 0.92)`],
-        [0.12, `rgba(${rgb}, 0.48)`],
-        [0.46, `rgba(${rgb}, 0.14)`],
+        [0, `rgba(${rgb}, 0.96)`],
+        [0.16, `rgba(${rgb}, 0.52)`],
+        [0.48, `rgba(${rgb}, 0.14)`],
         [1, `rgba(${rgb}, 0)`]
       ])
     );
 
     pointerSprite = makeRadialSprite(192, [
-      [0, `rgba(${palette.cursorPrimary}, ${palette.cursorAlpha})`],
-      [0.42, `rgba(${palette.cursorSecondary}, ${(palette.cursorAlpha * 0.52).toFixed(3)})`],
-      [1, `rgba(${palette.cursorPrimary}, 0)`]
+      [0, `rgba(${palette.cursorRgb}, ${palette.cursorAlpha})`],
+      [0.45, `rgba(${palette.rippleWarmRgb}, ${(palette.cursorAlpha * 0.45).toFixed(3)})`],
+      [1, `rgba(${palette.cursorRgb}, 0)`]
     ]);
   }
 
-  function createMotes(preservePositions) {
-    const targetCount = isMobile
-      ? Math.min(16, Math.max(10, Math.floor((width * height) / 38000)))
-      : Math.min(28, Math.max(16, Math.floor((width * height) / 48000)));
-
-    if (preservePositions && motes.length && lastWidth > 0 && lastHeight > 0) {
+  function createSparks(preservePositions) {
+    const targetCount = isMobile ? 20 : 38;
+    if (preservePositions && sparks.length && lastWidth > 0 && lastHeight > 0) {
       const sx = width / lastWidth;
       const sy = height / lastHeight;
-      motes.forEach(m => {
-        m.x *= sx;
-        m.y *= sy;
+      sparks.forEach(s => {
+        s.x *= sx;
+        s.y *= sy;
       });
-      if (motes.length > targetCount) motes.length = targetCount;
+      if (sparks.length > targetCount) sparks.length = targetCount;
     } else {
-      motes = [];
+      sparks = [];
     }
 
-    while (motes.length < targetCount) {
-      const index = motes.length;
-      motes.push({
+    while (sparks.length < targetCount) {
+      const idx = sparks.length;
+      const layer = (idx % 3) + 1; // 1 = far, 2 = mid, 3 = near
+      sparks.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.24,
-        vy: (Math.random() - 0.5) * 0.20 - 0.04,
-        spriteRadius: 14 + Math.random() * 18,
+        layer,
+        speedY: (0.28 + Math.random() * 0.34) * (0.45 + layer * 0.45),
+        driftAmp: 0.35 + layer * 0.25,
+        freq: 0.4 + Math.random() * 0.85,
         phase: Math.random() * Math.PI * 2,
-        pulseSpeed: 0.015 + Math.random() * 0.018,
-        colorIndex: index % 3
+        pulseSpeed: 1.0 + Math.random() * 1.4,
+        radius: 6 + layer * 5 + Math.random() * 6,
+        colorIndex: idx % 3
       });
     }
+  }
+
+  function spawnRipple(x, y, maxRadius, warm) {
+    if (ripples.length > 7) ripples.shift();
+    ripples.push({
+      x,
+      y,
+      r: 8,
+      maxR: maxRadius,
+      life: 1,
+      warm: Boolean(warm)
+    });
   }
 
   function resize(force) {
@@ -425,7 +454,6 @@ if (portraitFlip) {
     const nextH = window.innerHeight;
     const mobileNow = nextW <= 768 || !finePointer;
 
-    // Ignore mobile browser URL-bar height jitter so scrolling never flashes the canvas.
     if (!force && mobileNow && lastWidth === nextW && Math.abs(nextH - lastHeight) < 120) {
       return;
     }
@@ -441,109 +469,209 @@ if (portraitFlip) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     buildSprites();
-    createMotes(hadSize);
+    createSparks(hadSize);
 
     lastWidth = width;
     lastHeight = height;
     renderFrame();
   }
 
-  function drawAurora(t, palette) {
-    const scrollShift = cachedScrollY * 0.03;
-    const baseSize = Math.max(width, height);
-    const centers = [
-      {
-        x: width * (0.22 + Math.sin(t * 0.21) * 0.12),
-        y: height * (0.26 + Math.cos(t * 0.17) * 0.10) - (scrollShift % 120) * 0.28
-      },
-      {
-        x: width * (0.78 + Math.cos(t * 0.16) * 0.11),
-        y: height * (0.68 + Math.sin(t * 0.19) * 0.12) + (scrollShift % 140) * 0.22
-      },
-      {
-        x: width * (0.52 + Math.sin(t * 0.13 + 1.8) * 0.14),
-        y: height * (0.44 + Math.cos(t * 0.15 + 0.9) * 0.13)
-      }
+  // Layer 1: Slowly rotating concentric orbital rings with cursor parallax
+  function drawOrbitalRings(t, palette) {
+    const cx = width * 0.68 - pointer.nx * 28;
+    const cy = height * 0.44 - pointer.ny * 22 - (cachedScrollY * 0.04) % (height * 0.35);
+    const maxR = Math.min(width, height) * 0.56;
+
+    const specs = [
+      { r: maxR * 0.42, rot: t * 0.09, spans: [[0, 2.2], [3.0, 4.7]], dash: [], color: palette.ringRgb, lw: 1.0, a: 1.15 },
+      { r: maxR * 0.62, rot: -t * 0.06, spans: [[0.4, 2.9], [3.6, 5.4]], dash: [6, 10], color: palette.ringAltRgb, lw: 0.9, a: 0.95 },
+      { r: maxR * 0.84, rot: t * 0.04, spans: [[0.2, 1.7], [2.4, 4.2], [4.9, 5.9]], dash: [], color: palette.ringRgb, lw: 0.75, a: 0.78 },
+      { r: maxR * 1.04, rot: -t * 0.025, spans: [[0.8, 2.6], [3.9, 5.6]], dash: [2, 14], color: palette.rippleWarmRgb, lw: 0.85, a: 0.72 }
     ];
 
-    for (let i = 0; i < auroraSprites.length; i++) {
-      const r = baseSize * palette.auroras[i].radius;
-      const c = centers[i];
-      ctx.drawImage(auroraSprites[i], c.x - r, c.y - r, r * 2, r * 2);
+    ctx.save();
+    ctx.translate(cx, cy);
+    for (let i = 0; i < specs.length; i++) {
+      const s = specs[i];
+      ctx.save();
+      ctx.rotate(s.rot);
+      ctx.strokeStyle = `rgba(${s.color}, ${(palette.ringAlpha * s.a).toFixed(3)})`;
+      ctx.lineWidth = s.lw;
+      ctx.setLineDash(s.dash);
+      for (let j = 0; j < s.spans.length; j++) {
+        ctx.beginPath();
+        ctx.arc(0, 0, s.r, s.spans[j][0], s.spans[j][1]);
+        ctx.stroke();
+      }
+      // Subtle orbiting bead on the leading arc
+      const beadAngle = s.spans[0][1];
+      const bx = Math.cos(beadAngle) * s.r;
+      const by = Math.sin(beadAngle) * s.r;
+      ctx.setLineDash([]);
+      ctx.fillStyle = `rgba(${s.color}, ${(palette.ringAlpha * 2.6).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(bx, by, i % 2 === 0 ? 2.2 : 1.7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     }
+    ctx.restore();
+  }
+
+  // Layer 2: Multi-harmonic flowing wave ribbons reacting to scroll & pointer
+  function drawFlowWaves(t, palette) {
+    const waveCount = isMobile ? 4 : palette.waves.length;
+    const step = isMobile ? 28 : 22;
+    const scrollPhase = cachedScrollY * 0.0018;
+    const velBoost = Math.abs(smoothedScrollVel) * 0.9;
+
+    ctx.save();
+    for (let i = 0; i < waveCount; i++) {
+      const w = palette.waves[i];
+      const baseRatio = 0.16 + (i / (waveCount - 1)) * 0.72;
+      const baseY = height * baseRatio;
+      const amp = (24 + i * 9 + velBoost) * (isMobile ? 0.72 : 1);
+      const speed = 0.34 + i * 0.065;
+      const freq1 = 0.0031 + i * 0.00045;
+      const freq2 = 0.0068 - i * 0.00035;
+      const phaseShift = i * 1.15 + scrollPhase * (i % 2 === 0 ? 1 : -1);
+
+      ctx.beginPath();
+      for (let x = -20; x <= width + 24; x += step) {
+        let y =
+          baseY +
+          Math.sin(x * freq1 + t * speed + phaseShift) * amp +
+          Math.cos(x * freq2 - t * speed * 0.72 + phaseShift * 0.6) * (amp * 0.42);
+
+        // Diagonal gentle tilt across viewport
+        y += (x / width - 0.5) * (height * (i % 2 === 0 ? -0.14 : 0.12));
+
+        // Soft magnetic wave bend toward cursor
+        if (pointer.active) {
+          const dx = x - pointer.x;
+          const dy = y - pointer.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 90000) {
+            const pull = (1 - Math.sqrt(distSq) / 300);
+            y -= pull * pull * 34 * (dy > 0 ? 1 : -1);
+          }
+        }
+
+        if (x === -20) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+
+      ctx.lineWidth = i === 0 || i === 3 ? 1.55 : 1.05;
+      ctx.strokeStyle = `rgba(${w.rgb}, ${w.alpha})`;
+      ctx.stroke();
+
+      // Subtle translucent glow ribbon beneath the primary waves
+      if (i < 2) {
+        ctx.lineTo(width + 24, height + 30);
+        ctx.lineTo(-20, height + 30);
+        ctx.closePath();
+        const grad = ctx.createLinearGradient(0, baseY - amp, 0, Math.min(height, baseY + height * 0.28));
+        grad.addColorStop(0, `rgba(${w.rgb}, ${(w.alpha * 0.26).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${w.rgb}, 0)`);
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  // Layer 3: Rising depth-layered bokeh embers curving on sinusoidal currents
+  function drawSparks(t, palette) {
+    const scrollBoost = smoothedScrollVel * 0.22;
+
+    for (let i = 0; i < sparks.length; i++) {
+      const s = sparks[i];
+      if (!reduceMotion) {
+        const swayX = Math.sin(t * s.freq + s.phase) * s.driftAmp;
+        const moveY = s.speedY + scrollBoost * (s.layer * 0.35);
+        s.x += swayX + pointer.nx * (s.layer * 0.14);
+        s.y -= moveY;
+
+        if (s.y < -40) {
+          s.y = height + 35;
+          s.x = Math.random() * width;
+        } else if (s.y > height + 40) {
+          s.y = -35;
+          s.x = Math.random() * width;
+        }
+        if (s.x < -30) s.x = width + 30;
+        if (s.x > width + 30) s.x = -30;
+      }
+
+      const twinkle = 0.48 + 0.52 * Math.sin(t * s.pulseSpeed + s.phase);
+      const r = s.radius * (0.85 + twinkle * 0.25);
+
+      // Subtle curved ascent trail for closer sparks
+      if (s.layer >= 2 && !reduceMotion) {
+        const trailLen = 10 + s.layer * 7;
+        ctx.strokeStyle = `rgba(${palette.sparks[s.colorIndex]}, ${(0.18 * twinkle).toFixed(3)})`;
+        ctx.lineWidth = s.layer === 3 ? 1.25 : 0.85;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.x - Math.sin(t * s.freq + s.phase) * 5, s.y + trailLen);
+        ctx.stroke();
+      }
+
+      ctx.globalAlpha = (0.32 + s.layer * 0.16) * (0.55 + twinkle * 0.45);
+      ctx.drawImage(sparkSprites[s.colorIndex], s.x - r, s.y - r, r * 2, r * 2);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // Layer 4: Expanding cursor sonar ripples
+  function drawRipples(palette) {
+    if (!ripples.length) return;
+    ctx.save();
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += (rp.maxR - rp.r) * 0.045 + 0.5;
+      rp.life -= 0.018;
+      if (rp.life <= 0) {
+        ripples.splice(i, 1);
+        continue;
+      }
+      const rgb = rp.warm ? palette.rippleWarmRgb : palette.rippleRgb;
+      ctx.strokeStyle = `rgba(${rgb}, ${(rp.life * rp.life * palette.rippleAlpha).toFixed(3)})`;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
   }
 
   function renderFrame() {
     const palette = getPalette();
     ctx.clearRect(0, 0, width, height);
 
-    drawAurora(time, palette);
+    smoothedScrollVel *= 0.90;
+    scrollVelocity *= 0.85;
+    smoothedScrollVel += scrollVelocity * 0.12;
+
+    if (pointer.active) {
+      pointer.x += (pointer.targetX - pointer.x) * 0.14;
+      pointer.y += (pointer.targetY - pointer.y) * 0.14;
+      pointer.nx = width > 0 ? (pointer.x / width - 0.5) * 2 : 0;
+      pointer.ny = height > 0 ? (pointer.y / height - 0.5) * 2 : 0;
+    } else {
+      pointer.nx *= 0.95;
+      pointer.ny *= 0.95;
+    }
+
+    drawOrbitalRings(time, palette);
+    drawFlowWaves(time, palette);
 
     if (pointer.active && pointerSprite) {
-      pointer.x += (pointer.targetX - pointer.x) * 0.12;
-      pointer.y += (pointer.targetY - pointer.y) * 0.12;
-      const pr = 220;
+      const pr = 210;
       ctx.drawImage(pointerSprite, pointer.x - pr, pointer.y - pr, pr * 2, pr * 2);
     }
 
-    const maxLinkDist = isMobile ? 115 : 135;
-    const maxLinkDistSq = maxLinkDist * maxLinkDist;
-    const cursorLinkDistSq = 165 * 165;
-
-    // Move motes and draw pre-rendered glow sprites
-    for (let i = 0; i < motes.length; i++) {
-      const m = motes[i];
-      if (!reduceMotion) {
-        m.x += m.vx;
-        m.y += m.vy;
-        m.phase += m.pulseSpeed;
-
-        if (m.x < -30) m.x = width + 30;
-        if (m.x > width + 30) m.x = -30;
-        if (m.y < -30) m.y = height + 30;
-        if (m.y > height + 30) m.y = -30;
-      }
-
-      const pulse = 0.56 + 0.44 * Math.sin(m.phase);
-      const r = m.spriteRadius * (0.9 + pulse * 0.22);
-      ctx.globalAlpha = 0.45 + 0.5 * pulse;
-      ctx.drawImage(moteSprites[m.colorIndex], m.x - r, m.y - r, r * 2, r * 2);
-    }
-    ctx.globalAlpha = 1;
-
-    // Batch connecting filaments into a single stroke pass
-    ctx.lineWidth = 0.8;
-    ctx.strokeStyle = `rgba(${palette.lineRgb}, ${palette.lineAlpha})`;
-    ctx.beginPath();
-    for (let i = 0; i < motes.length; i++) {
-      const m = motes[i];
-      for (let j = i + 1; j < motes.length; j++) {
-        const other = motes[j];
-        const dx = m.x - other.x;
-        const dy = m.y - other.y;
-        if (dx * dx + dy * dy < maxLinkDistSq) {
-          ctx.moveTo(m.x, m.y);
-          ctx.lineTo(other.x, other.y);
-        }
-      }
-    }
-    ctx.stroke();
-
-    if (pointer.active) {
-      ctx.lineWidth = 0.9;
-      ctx.strokeStyle = `rgba(${palette.cursorSecondary}, ${(palette.lineAlpha * 1.3).toFixed(3)})`;
-      ctx.beginPath();
-      for (let i = 0; i < motes.length; i++) {
-        const m = motes[i];
-        const dx = m.x - pointer.x;
-        const dy = m.y - pointer.y;
-        if (dx * dx + dy * dy < cursorLinkDistSq) {
-          ctx.moveTo(m.x, m.y);
-          ctx.lineTo(pointer.x, pointer.y);
-        }
-      }
-      ctx.stroke();
-    }
+    drawSparks(time, palette);
+    drawRipples(palette);
   }
 
   function stopLoop() {
@@ -563,7 +691,7 @@ if (portraitFlip) {
     rafId = null;
     if (reduceMotion || paused || document.hidden) return;
 
-    const minFrameMs = isMobile ? 33 : 20;
+    const minFrameMs = isMobile ? 33 : 18;
     const elapsed = now - lastFrameTime;
     if (elapsed >= minFrameMs) {
       lastFrameTime = now - (elapsed % minFrameMs);
@@ -593,7 +721,20 @@ if (portraitFlip) {
       pointer.targetX = event.clientX;
       pointer.targetY = event.clientY;
       pointer.active = true;
+
+      const now = performance.now();
+      if (!reduceMotion && now - lastRippleTime > 380) {
+        lastRippleTime = now;
+        spawnRipple(event.clientX, event.clientY, 105, Math.random() > 0.6);
+      }
     }, { passive: true });
+
+    window.addEventListener('pointerdown', event => {
+      if (!reduceMotion) {
+        spawnRipple(event.clientX, event.clientY, 170, true);
+      }
+    }, { passive: true });
+
     document.addEventListener('pointerleave', () => {
       pointer.active = false;
     });
